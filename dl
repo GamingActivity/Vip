@@ -1,0 +1,46 @@
+#!/data/data/com.termux/files/usr/bin/bash
+clear
+echo "======================================"
+echo "        LAYANAN PREMIUM DOWNLOADER"
+echo "           By Adityaa Rahman"
+echo "======================================"
+echo ""
+read -p "Masukkan Kode Akses: " kode
+
+if [ "$kode" != "VIP PRO" ]; then
+  echo ""
+  echo "Akses Ditolak. Kode tidak valid."
+  echo "Silakan hubungi penyedia layanan."
+  exit 1
+fi
+
+clear
+echo "======================================"
+echo "        LAYANAN PREMIUM DOWNLOADER"
+echo "           By Adityaa Rahman"
+echo "======================================"
+echo ""
+echo "Selamat datang, Pengguna Premium."
+echo "Silakan pilih layanan unduhan:"
+echo ""
+echo "1. Unduh Video MP4"
+echo "2. Unduh Audio MP3"
+echo ""
+read -p "Pilih layanan (1/2): " pilih
+read -p "Masukkan tautan yang ingin diunduh: " link
+
+echo ""
+if [ "$pilih" = "2" ]; then
+  echo "Memproses unduhan MP3, mohon tunggu..."
+  yt-dlp -x --audio-format mp3 -o "~/storage/shared/Download/%(title)s.%(ext)s" "$link"
+else
+  echo "Memproses unduhan MP4, mohon tunggu..."
+  yt-dlp -f "best[ext=mp4]/best" -o "~/storage/shared/Download/%(title)s.%(ext)s" "$link"
+fi
+
+echo ""
+echo "======================================"
+echo "Unduhan selesai. File tersimpan di folder Download."
+echo "Terima kasih telah menggunakan layanan premium."
+echo "           By Adityaa Rahman"
+echo "======================================"
