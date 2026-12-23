@@ -14,8 +14,7 @@ pkg install yt-dlp ffmpeg curl -y
 
 echo ""
 echo "Mengunduh script premium..."
-curl -o ~/dl https://raw.githubusercontent.com/USERNAME_LU/NAMA_REPO_LU/main/dl
-chmod +x ~/dl
+curl -o ~/dl https://github.com/GamingActivity/Vip/blob/b887751b2ccf6b37105a6f6171af389af366c403/dlchmod +x ~/dl
 
 if ! grep -q 'alias dl=' ~/.bashrc; then
   echo 'alias dl="~/dl"' >> ~/.bashrc
